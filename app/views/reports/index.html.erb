@@ -1,0 +1,10 @@
+<% content_for :title, "Мои жалобы" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to "Профиль", profile_path %></nav>
+  <h1 id="page-title">Мои жалобы</h1>
+  <h2>Отправленные</h2>
+  <%= render "list", reports: @submitted %>
+  <h2>Решения, которые касаются меня</h2>
+  <%= render "list", reports: @decisions %>
+</section>

@@ -1,0 +1,20 @@
+<% content_for :title, "Вход" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <h1 id="page-title">Вход</h1>
+
+  <%= form_with model: resource, url: user_session_path, class: "form-stack" do |form| %>
+    <div>
+      <%= form.label :email, "Email" %>
+      <%= form.email_field :email, required: true, autocomplete: "username" %>
+    </div>
+    <div>
+      <%= form.label :password, "Пароль" %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+    </div>
+    <%= form.submit "Войти", class: "button" %>
+  <% end %>
+
+  <p class="secondary-action"><%= link_to "Правила и регистрация", age_gate_path %></p>
+  <p class="secondary-action"><%= link_to "Апелляция по блокировке", account_review_path %></p>
+</section>

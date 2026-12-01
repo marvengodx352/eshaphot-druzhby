@@ -1,0 +1,34 @@
+<% content_for :title, "Регистрация" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <h1 id="page-title">Регистрация</h1>
+
+  <%= render "shared/form_errors", record: resource %>
+
+  <%= form_with model: resource, url: user_registration_path, class: "form-stack" do |form| %>
+    <div>
+      <%= form.label :nickname, "Ник" %>
+      <%= form.text_field :nickname, required: true, maxlength: 32, autocomplete: "nickname" %>
+    </div>
+    <div>
+      <%= form.label :avatar_key, "Стикер профиля" %>
+      <%= form.select :avatar_key, User::AVATARS.map { |key, symbol| [t("avatars.#{key}", symbol: symbol), key] }, {}, required: true %>
+    </div>
+    <div>
+      <%= form.label :email, "Email" %>
+      <%= form.email_field :email, required: true, maxlength: 254, autocomplete: "email" %>
+    </div>
+    <div>
+      <%= form.label :password, "Пароль" %>
+      <%= form.password_field :password, required: true, minlength: @minimum_password_length, maxlength: 72, autocomplete: "new-password", aria: { describedby: "password-help" } %>
+      <p class="field-help" id="password-help">Минимум <%= @minimum_password_length %> символов, максимум 72 байта.</p>
+    </div>
+    <div>
+      <%= form.label :password_confirmation, "Повторите пароль" %>
+      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password" %>
+    </div>
+    <%= form.submit "Создать аккаунт", class: "button" %>
+  <% end %>
+
+  <p class="secondary-action"><%= link_to "Войти в аккаунт", new_user_session_path %></p>
+</section>

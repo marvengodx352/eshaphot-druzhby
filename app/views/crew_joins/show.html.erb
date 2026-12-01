@@ -1,0 +1,32 @@
+<% content_for :title, "Вступить в экипаж" %>
+
+<section class="panel" aria-labelledby="page-title" data-controller="invite-code">
+  <h1 id="page-title">Вступить в экипаж</h1>
+
+  <% if @invite %>
+    <div data-invite-code-target="pending">
+      <% if user_signed_in? %>
+        <p>Вас пригласили в экипаж «<%= @invite.crew.name %>».</p>
+        <div class="page-actions">
+          <%= button_to "Вступить", accept_join_path, class: "button" %>
+          <%= link_to "Мои экипажи", crews_path %>
+        </div>
+      <% else %>
+        <p>Войдите или зарегистрируйтесь, чтобы увидеть экипаж и подтвердить вступление.</p>
+        <div class="page-actions">
+          <%= link_to "Войти", new_user_session_path, class: "button" %>
+          <%= link_to "Правила 18+ и регистрация", age_gate_path %>
+        </div>
+      <% end %>
+    </div>
+    <details class="secondary-action" data-invite-code-target="details">
+      <summary>Ввести другой код</summary>
+      <%= render "code_form" %>
+    </details>
+  <% else %>
+    <%= render "code_form" %>
+    <% if user_signed_in? %>
+      <p class="secondary-action"><%= link_to "Мои экипажи", crews_path %></p>
+    <% end %>
+  <% end %>
+</section>

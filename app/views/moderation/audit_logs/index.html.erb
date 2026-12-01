@@ -1,0 +1,22 @@
+<% content_for :title, "Журнал аудита" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to "Очередь модерации", moderation_reports_path %></nav>
+  <h1 id="page-title">Журнал аудита</h1>
+  <% if @entries.any? %>
+    <ul class="crew-list">
+      <% @entries.each do |entry| %>
+        <li>
+          <% category, operation = entry.action.split(".", 2) %>
+          <strong><%= t("audit_actions.#{category}.#{operation}", default: entry.action) %></strong>
+          <p><%= l(entry.created_at, format: :invite_expiry) %> · Объект <%= entry.auditable_id %></p>
+          <% if entry.actor_id %><p>Автор действия <%= entry.actor_id %></p><% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Журнал пока пуст.</p>
+  <% end %>
+  <%= render "moderation/pagination", page: @page, has_next: @has_next,
+    path_for: ->(page) { moderation_audit_logs_path(page: page) } %>
+</section>

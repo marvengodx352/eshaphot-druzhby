@@ -1,0 +1,12 @@
+<% if reports.any? %>
+  <ul class="crew-list">
+    <% reports.each do |report| %>
+      <li>
+        <%= link_to t("reports.types.#{report.reportable_type}"), report %>
+        <p><%= t("reports.reasons.#{report.reason}") %> · <%= t("reports.statuses.#{report.status}") %></p>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Пока пусто.</p>
+<% end %>

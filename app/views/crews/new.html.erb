@@ -1,0 +1,7 @@
+<% content_for :title, "Создать экипаж" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to "Мои экипажи", crews_path %></nav>
+  <h1 id="page-title">Создать экипаж</h1>
+  <%= render "form", crew: @crew, submit_label: "Создать экипаж" %>
+</section>

@@ -1,0 +1,35 @@
+<% content_for :title, "Приглашения" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to @crew.name, @crew %></nav>
+  <h1 id="page-title">Приглашения</h1>
+  <p>Каждое приглашение действует 48 часов и даёт одно вступление. Передавайте ссылку или код лично.</p>
+
+  <% if @issued_url %>
+    <div class="form-stack" aria-label="Новое приглашение">
+      <div>
+        <%= label_tag :issued_url, "Ссылка" %>
+        <%= text_field_tag :issued_url, @issued_url, readonly: true, spellcheck: false %>
+      </div>
+      <div>
+        <%= label_tag :issued_code, "Код" %>
+        <%= text_field_tag :issued_code, @issued_code, readonly: true, spellcheck: false %>
+      </div>
+      <p class="field-help">Скопируйте ссылку или код сейчас. При повторном открытии страницы доступен только отзыв.</p>
+    </div>
+  <% end %>
+
+  <%= button_to "Создать приглашение", crew_invites_path(@crew), class: "button", form_class: "secondary-action" %>
+
+  <% if @invites.any? %>
+    <h2>Действующие приглашения</h2>
+    <ul class="crew-list">
+      <% @invites.each do |invite| %>
+        <li class="member-row">
+          <span>До <%= tag.time l(invite.expires_at, format: :invite_expiry), datetime: invite.expires_at.iso8601 %></span>
+          <%= button_to "Отозвать", crew_invite_path(@crew, invite), method: :delete, class: "text-button" %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

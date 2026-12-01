@@ -1,0 +1,17 @@
+<% content_for :title, "Пожаловаться" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to @crew.name, @crew %></nav>
+  <h1 id="page-title">Пожаловаться</h1>
+  <p><%= t("reports.types.#{@report.reportable_type}") %></p>
+  <%= render "shared/form_errors", record: @report %>
+
+  <%= form_with model: @report, url: crew_report_path(@crew, kind: params[:kind], target_id: @target.id), class: "form-stack" do |form| %>
+    <div>
+      <%= form.label :reason, "Причина жалобы" %>
+      <%= form.select :reason, Report.reasons.keys.map { |reason| [t("reports.reasons.#{reason}"), reason] },
+        { prompt: "Выберите причину" }, required: true %>
+    </div>
+    <%= form.submit "Отправить жалобу", class: "button" %>
+  <% end %>
+</section>

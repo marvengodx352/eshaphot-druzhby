@@ -1,0 +1,42 @@
+<%= render "shared/form_errors", record: crew %>
+
+<%= form_with model: crew, class: "form-stack" do |form| %>
+  <div>
+    <%= form.label :name, "Название" %>
+    <%= form.text_field :name, maxlength: 80, required: true %>
+  </div>
+  <div>
+    <%= form.label :motto, "Девиз" %>
+    <%= form.text_field :motto, maxlength: 160 %>
+  </div>
+  <div>
+    <%= form.label :max_members, "Максимум участников" %>
+    <%= form.number_field :max_members, min: 1, max: 12, required: true, aria: { describedby: "capacity-help" } %>
+    <p class="field-help" id="capacity-help">От 1 до 12, включая капитана.</p>
+  </div>
+
+  <fieldset>
+    <legend>Модули экипажа</legend>
+    <% Crew::MODULES.each do |key| %>
+      <%= hidden_field_tag "crew[modules][#{key}]", "0", id: nil %>
+      <label class="checkbox-row">
+        <%= check_box_tag "crew[modules][#{key}]", "1", crew.module_enabled?(key), id: "crew_module_#{key}" %>
+        <%= t("crews.modules.#{key}") %>
+      </label>
+    <% end %>
+  </fieldset>
+
+  <fieldset aria-describedby="penalties-help">
+    <legend>Допустимые добровольные задания</legend>
+    <p class="field-help" id="penalties-help">Действуют при включённом модуле «Штрафы». Участник может отказаться.</p>
+    <%= hidden_field_tag "crew[penalty_rule_keys][]", "", id: nil %>
+    <% Crew::PENALTY_RULES.each do |key| %>
+      <label class="checkbox-row">
+        <%= check_box_tag "crew[penalty_rule_keys][]", key, crew.penalty_rule_keys.include?(key), id: "crew_penalty_rule_#{key}" %>
+        <%= t("crews.penalty_rules.#{key}") %>
+      </label>
+    <% end %>
+  </fieldset>
+
+  <%= form.submit submit_label, class: "button" %>
+<% end %>

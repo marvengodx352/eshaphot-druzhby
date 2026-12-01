@@ -1,0 +1,22 @@
+<% content_for :title, "Очередь модерации" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav page-actions" aria-label="Навигация">
+    <%= link_to "Профиль", profile_path %>
+    <% if current_user.platform_admin? %>
+      <%= link_to "Санкции по аккаунтам", moderation_account_sanctions_path %>
+      <%= link_to "Журнал аудита", moderation_audit_logs_path %>
+    <% end %>
+  </nav>
+  <h1 id="page-title">Очередь модерации</h1>
+  <% if current_user.platform_admin? %>
+    <nav class="page-actions" aria-label="Разделы очереди">
+      <%= link_to "Открытые жалобы", moderation_reports_path, aria: { current: @appeals ? nil : "page" } %>
+      <%= link_to "Апелляции", moderation_reports_path(view: "appeals"), aria: { current: @appeals ? "page" : nil } %>
+    </nav>
+  <% end %>
+  <h2><%= @appeals ? "Апелляции" : "Открытые жалобы" %></h2>
+  <%= render "reports/list", reports: @reports %>
+  <%= render "moderation/pagination", page: @page, has_next: @has_next,
+    path_for: ->(page) { moderation_reports_path(view: @appeals ? "appeals" : nil, page: page) } %>
+</section>

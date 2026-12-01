@@ -1,0 +1,8 @@
+<%= form_with url: join_path, class: "form-stack" do |form| %>
+  <div>
+    <%= form.label :invite_code, "Код приглашения" %>
+    <%= form.text_field :invite_code, required: true, maxlength: 43, autocomplete: "off", spellcheck: false,
+      autocapitalize: "none", data: { invite_code_target: "field" } %>
+  </div>
+  <%= form.submit "Продолжить", class: "button" %>
+<% end %>

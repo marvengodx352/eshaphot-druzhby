@@ -1,0 +1,38 @@
+<% content_for :title, @archive ? "Личный архив SOS" : "Лента SOS" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to @crew.name, @crew %></nav>
+  <h1 id="page-title"><%= @archive ? "Личный архив SOS" : "Лента SOS" %></h1>
+  <div class="page-actions">
+    <% if @archive %>
+      <%= link_to "Вернуться в ленту", crew_sos_events_path(@crew), class: "button button-secondary" %>
+    <% else %>
+      <%= link_to "Создать SOS", new_crew_sos_event_path(@crew), class: "button" %>
+      <%= link_to "Личный архив", crew_sos_events_path(@crew, archive: "1") %>
+    <% end %>
+  </div>
+
+  <% if @events.any? %>
+    <ul class="crew-list">
+      <% @events.each do |event| %>
+        <li>
+          <%= link_to event.alias_label || "SOS", crew_sos_event_path(@crew, event) %>
+          <p><%= t("sos_events.statuses.#{event.status}") %> · <%= l(event.occurred_at.to_date, format: :short) %></p>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p><%= @archive ? "Личный архив пока пуст." : "В ленте пока нет событий." %></p>
+  <% end %>
+
+  <% if @page > 1 || @has_next %>
+    <nav class="page-actions" aria-label="Страницы событий">
+      <% if @page > 1 %>
+        <%= link_to "Предыдущая", crew_sos_events_path(@crew, page: @page - 1, archive: @archive ? "1" : nil) %>
+      <% end %>
+      <% if @has_next %>
+        <%= link_to "Следующая", crew_sos_events_path(@crew, page: @page + 1, archive: @archive ? "1" : nil) %>
+      <% end %>
+    </nav>
+  <% end %>
+</section>

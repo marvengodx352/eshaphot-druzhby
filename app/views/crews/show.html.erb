@@ -1,0 +1,59 @@
+<% content_for :title, @crew.name %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to "Мои экипажи", crews_path %></nav>
+  <h1 id="page-title"><%= @crew.name %></h1>
+  <% if @crew.motto.present? %><p><%= @crew.motto %></p><% end %>
+
+  <div class="page-actions">
+    <%= link_to "SOS и лента", crew_sos_events_path(@crew), class: "button" %>
+    <%= link_to "Чат", crew_messages_path(@crew), class: "button button-secondary" %>
+    <%= link_to "Еженедельный жребий", crew_weekly_draw_path(@crew), class: "button button-secondary" %>
+  </div>
+
+  <% if @can_manage %>
+    <div class="page-actions">
+      <%= link_to "Приглашения", crew_invites_path(@crew), class: "button" %>
+      <%= link_to "Настройки экипажа", edit_crew_path(@crew) %>
+    </div>
+  <% end %>
+
+  <h2>Участники · <%= @member_count %> из <%= @crew.max_members %></h2>
+  <ul class="crew-list">
+    <% @memberships.each do |membership| %>
+      <li class="member-row">
+        <div>
+          <span aria-hidden="true"><%= User::AVATARS[membership.user.avatar_key] %></span>
+          <strong><%= membership.user.nickname %></strong>
+          <p><%= t("crews.roles.#{membership.role}") %></p>
+        </div>
+        <div class="member-row">
+          <% if membership.user_id != current_user.id %>
+            <%= link_to "Пожаловаться", crew_new_report_path(@crew, kind: "member", target_id: membership.user_id) %>
+          <% end %>
+          <% if @can_manage && !membership.captain? %>
+            <% role = membership.moderator? ? "member" : "moderator" %>
+            <%= button_to t("crews.role_actions.#{role}"), crew_membership_path(@crew, membership), method: :patch,
+              params: { crew_membership: { role: role } }, class: "text-button" %>
+          <% end %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+
+  <h2>Модули</h2>
+  <ul class="status-list">
+    <% Crew::MODULES.each do |key| %>
+      <li><%= t("crews.modules.#{key}") %> <span><%= @crew.module_enabled?(key) ? "Включён" : "Выключен" %></span></li>
+    <% end %>
+  </ul>
+
+  <% if @crew.module_enabled?("penalties") && @crew.penalty_rule_keys.any? %>
+    <h2>Добровольные задания</h2>
+    <ul>
+      <% @crew.penalty_rule_keys.each do |key| %>
+        <li><%= t("crews.penalty_rules.#{key}") %></li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

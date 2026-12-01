@@ -1,0 +1,6 @@
+<% if page > 1 || has_next %>
+  <nav class="page-actions" aria-label="Страницы">
+    <% if page > 1 %><%= link_to "Предыдущая", path_for.call(page - 1) %><% end %>
+    <% if has_next %><%= link_to "Следующая", path_for.call(page + 1) %><% end %>
+  </nav>
+<% end %>

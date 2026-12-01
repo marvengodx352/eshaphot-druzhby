@@ -1,0 +1,35 @@
+<% content_for :title, "Мои баллы" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to "Профиль", profile_path %></nav>
+  <h1 id="page-title">Мои баллы</h1>
+  <p class="alias-preview">Доступно <strong><%= number_with_delimiter(@account.balance) %></strong></p>
+  <p>Баллы начисляются по правилам игры и действуют только внутри приложения.</p>
+
+  <h2>История операций</h2>
+  <% if @entries.any? %>
+    <ul class="crew-list">
+      <% @entries.each do |entry| %>
+        <li class="member-row">
+          <div>
+            <strong><%= t("points.entries.#{entry.kind}") %></strong>
+            <p><%= l(entry.created_at.to_date, format: :short) %></p>
+          </div>
+          <div>
+            <strong><%= entry.amount.positive? ? "+" : "" %><%= number_with_delimiter(entry.amount) %></strong>
+            <p>После операции <%= number_with_delimiter(entry.balance_after) %></p>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Здесь появятся операции с баллами.</p>
+  <% end %>
+
+  <% if @page > 1 || @has_next %>
+    <nav class="page-actions" aria-label="Страницы операций">
+      <% if @page > 1 %><%= link_to "Предыдущая", point_account_path(page: @page - 1) %><% end %>
+      <% if @has_next %><%= link_to "Следующая", point_account_path(page: @page + 1) %><% end %>
+    </nav>
+  <% end %>
+</section>

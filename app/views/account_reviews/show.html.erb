@@ -1,0 +1,29 @@
+<% content_for :title, "Апелляция по блокировке" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to "Вход в приложение", new_user_session_path %></nav>
+  <h1 id="page-title">Апелляция по блокировке</h1>
+
+  <% if @sanction %>
+    <%= render "account_sanctions/details", sanction: @sanction %>
+    <div class="page-actions">
+      <% if @sanction.appealable? %>
+        <%= button_to "Подать апелляцию", appeal_account_review_path, class: "button" %>
+      <% end %>
+      <%= button_to "Закрыть просмотр", account_review_path, method: :delete, class: "text-button" %>
+    </div>
+  <% else %>
+    <p>Подтвердите доступ к аккаунту, чтобы посмотреть решение и подать апелляцию.</p>
+    <%= form_with scope: :account_review, url: account_review_path, class: "form-stack" do |form| %>
+      <div>
+        <%= form.label :email, "Email" %>
+        <%= form.email_field :email, required: true, maxlength: 254, autocomplete: "username" %>
+      </div>
+      <div>
+        <%= form.label :password, "Пароль" %>
+        <%= form.password_field :password, required: true, autocomplete: "current-password" %>
+      </div>
+      <%= form.submit "Посмотреть решение", class: "button" %>
+    <% end %>
+  <% end %>
+</section>

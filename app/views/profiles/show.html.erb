@@ -1,0 +1,29 @@
+<% content_for :title, "Профиль" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav page-actions" aria-label="Навигация">
+    <%= link_to "Мои экипажи", crews_path %>
+    <%= link_to "Мои жалобы", reports_path %>
+    <%= link_to "Мои баллы", point_account_path %>
+    <%= link_to "Решения по аккаунту", account_sanctions_path %>
+    <% if policy(:moderation_queue).show? %><%= link_to "Модерация", moderation_reports_path %><% end %>
+  </nav>
+  <h1 id="page-title"><span aria-hidden="true"><%= User::AVATARS[@profile.avatar_key] %></span> <%= @profile.nickname %></h1>
+  <% if @profile.profile_status.present? %>
+    <p><%= @profile.profile_status %></p>
+  <% end %>
+
+  <h2>Настройки знакомств</h2>
+  <p id="preference-help">Видите только вы. На жеребьёвку эти настройки не влияют.</p>
+  <%= render "shared/form_errors", record: @dating_preference %>
+
+  <%= form_with model: @dating_preference, url: dating_preference_path, method: :patch, class: "form-stack" do |form| %>
+    <div>
+      <%= form.label :gender_preference, "С кем вам комфортно знакомиться" %>
+      <%= form.select :gender_preference, DatingPreference.gender_preferences.keys.map { |preference| [t("dating_preferences.options.#{preference}"), preference] }, {}, aria: { describedby: "preference-help" } %>
+    </div>
+    <%= form.submit "Сохранить", class: "button" %>
+  <% end %>
+
+  <%= button_to "Выйти", destroy_user_session_path, method: :delete, form_class: "secondary-action", class: "text-button" %>
+</section>

@@ -1,0 +1,32 @@
+<% content_for :title, "Еженедельный жребий" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to @crew.name, @crew %></nav>
+  <h1 id="page-title">Еженедельный жребий</h1>
+
+  <h2>Неделя с <%= l(@week, format: :short) %></h2>
+  <% if @draw&.selected_user_id == current_user.id %>
+    <% if @draw.skipped? %>
+      <p>Вы пропустили жребий этой недели.</p>
+    <% else %>
+      <p><%= @draw.accepted? ? "Вы приняли жребий. Его всё ещё можно пропустить." : "На этой неделе жребий выбрал вас." %></p>
+      <div class="page-actions">
+        <% unless @draw.accepted? %>
+          <%= button_to "Принять", respond_crew_weekly_draw_path(@crew), method: :patch, class: "button",
+            params: { draw_id: @draw.id, choice: "accepted" } %>
+        <% end %>
+        <%= button_to "Пропустить без штрафа", respond_crew_weekly_draw_path(@crew), method: :patch, class: "button button-secondary",
+          params: { draw_id: @draw.id, choice: "skipped" } %>
+      </div>
+    <% end %>
+  <% elsif @draw&.drawn_at %>
+    <p>Жребий проведён. Результат видит выбранный участник.</p>
+  <% else %>
+    <p>Результата жребия на эту неделю пока нет.</p>
+  <% end %>
+
+  <h2>Неделя с <%= l(@upcoming_week, format: :short) %></h2>
+  <p>Запись добровольная. Изменить выбор можно до понедельника, 00:00 по Минску. Жребий учитывает только записавшихся.</p>
+  <%= button_to(@enrolled ? "Отменить участие" : "Записаться на жребий", enroll_crew_weekly_draw_path(@crew), class: "button",
+    params: { enrollment: { week: @upcoming_week.iso8601, participating: @enrolled ? "0" : "1" } }) %>
+</section>

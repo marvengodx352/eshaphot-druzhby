@@ -1,0 +1,24 @@
+<% content_for :title, "Мои экипажи" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to "Профиль", profile_path %></nav>
+  <h1 id="page-title">Мои экипажи</h1>
+
+  <% if @crews.any? %>
+    <ul class="crew-list">
+      <% @crews.each do |crew| %>
+        <li>
+          <%= link_to crew.name, crew %>
+          <% if crew.motto.present? %><p><%= crew.motto %></p><% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Создайте экипаж или примите приглашение от друзей.</p>
+  <% end %>
+
+  <div class="page-actions">
+    <%= link_to "Создать экипаж", new_crew_path, class: "button" %>
+    <%= link_to "Ввести код приглашения", join_path %>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+<% content_for :title, "Чат экипажа" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to @crew.name, @crew %></nav>
+  <h1 id="page-title">Чат экипажа</h1>
+
+  <%= turbo_frame_tag dom_id(@crew, :chat), src: feed_crew_messages_path(@crew), data: { controller: "chat-refresh" } do %>
+    <p>Загружаем сообщения…</p>
+  <% end %>
+
+  <%= render "shared/form_errors", record: @message %>
+  <%= form_with model: @message, url: crew_messages_path(@crew), class: "form-stack" do |form| %>
+    <div>
+      <%= form.label :body, "Сообщение" %>
+      <%= form.text_area :body, value: @message.safe_body, rows: 3, maxlength: 280, required: true,
+        placeholder: "Привет! Увидимся вечером?", aria: { describedby: "chat-help" } %>
+      <p class="field-help" id="chat-help">Текст до 280 символов из словаря чата. Например, «Привет! Увидимся вечером?»</p>
+    </div>
+    <%= form.submit "Отправить", class: "button" %>
+  <% end %>
+</section>

@@ -1,0 +1,18 @@
+<% content_for :title, "Решения по аккаунту" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to "Профиль", profile_path %></nav>
+  <h1 id="page-title">Решения по аккаунту</h1>
+
+  <% if @sanctions.any? %>
+    <% @sanctions.each do |sanction| %>
+      <%= render "details", sanction: sanction %>
+      <% if policy(sanction).appeal? %>
+        <%= button_to "Подать апелляцию", appeal_account_sanction_path(sanction), class: "button button-secondary",
+          form_class: "secondary-action" %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <p>Решений по вашему аккаунту пока нет.</p>
+  <% end %>
+</section>

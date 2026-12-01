@@ -1,0 +1,7 @@
+<% content_for :title, "Редактировать SOS" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация"><%= link_to "К событию", crew_sos_event_path(@crew, @event) %></nav>
+  <h1 id="page-title">Редактировать SOS</h1>
+  <%= render "form", crew: @crew, event: @event, submit_label: "Сохранить" %>
+</section>

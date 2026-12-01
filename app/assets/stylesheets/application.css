@@ -1,0 +1,139 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+:root {
+  font-family: "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+  color: #f4f1fb;
+  background: #0b0b13;
+  line-height: 1.55;
+  --accent: #d6c4ff;
+  --muted: #b9b4cb;
+  --focus: #e2d2ff;
+  --border: #aaa1d340;
+  --line: #d6c4ff24;
+  --field: #100e1bd9;
+  --field-border: #8d7dab;
+  --glass: #1d192be8;
+  --button-text: #190f2a;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 0%, #4e327c 0, transparent 42rem),
+    radial-gradient(ellipse at 100% 22%, #253b60 0, transparent 38rem),
+    radial-gradient(ellipse at 45% 100%, #362145 0, transparent 30rem),
+    #0b0b13;
+}
+
+.page-shell {
+  box-sizing: border-box;
+  width: min(100%, 42rem);
+  margin-inline: auto;
+  padding: clamp(1rem, 5vw, 3.5rem) 1rem;
+}
+
+.panel {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 1.4rem;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  box-shadow: 0 1px 0 #f0e6ff17 inset, 0 1.5rem 4.5rem #04030980;
+}
+
+@supports ((-webkit-backdrop-filter: blur(20px)) or (backdrop-filter: blur(20px))) {
+  .panel {
+    background: linear-gradient(148deg, #c3adff1a, transparent 55%), #14101e9e;
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    backdrop-filter: blur(20px) saturate(145%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .panel {
+    background: #1d192b;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+h1, h2 { line-height: 1.2; }
+h1 { margin-block: 0 0.75rem; font-size: clamp(1.9rem, 5vw, 2.7rem); letter-spacing: -0.035em; }
+h2 { margin-block: 1.5rem 0.75rem; font-size: 1.2rem; }
+.rules { padding-inline-start: 1.35rem; }
+.rules li + li { margin-block-start: 0.5rem; }
+
+.form-stack { display: grid; gap: 1rem; margin-block-start: 1.5rem; }
+label { display: block; font-weight: 600; }
+
+.form-stack input:not([type="checkbox"]):not([type="submit"]):not([type="hidden"]),
+.form-stack select,
+.form-stack textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-block-start: 0.25rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--field-border);
+  border-radius: 0.65rem;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+}
+
+.form-stack textarea { resize: vertical; }
+.form-stack ::placeholder { color: var(--muted); }
+.checkbox-row { display: flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; }
+.checkbox-row input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); }
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #e1d0ff;
+  border-radius: 0.65rem;
+  background: linear-gradient(155deg, #ede1ff, #c7b0fa);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 700;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.button:hover { background: #efe4ff; }
+.button-secondary { color: var(--accent); border-color: var(--border); background: #ae91f21c; }
+.button-secondary:hover { background: #ae91f238; }
+
+a, .text-button { color: var(--accent); text-underline-offset: 0.15em; }
+.text-button { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+.secondary-action { margin-block: 1.25rem 0; }
+.field-help { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.flash { margin-block: 0 1rem; padding: 0.65rem 0.85rem; border: 1px solid #9fe5c04d; border-radius: 0.65rem; background: #192d2a; color: #c9f2d9; }
+.flash ul { margin-block: 0; padding-inline-start: 1.2rem; }
+.flash-alert { border-color: #ff9db459; background: #3a1f2d; color: #ffd4df; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.page-nav { margin-block-end: 1.25rem; }
+.page-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; margin-block: 1.25rem; }
+a.button { display: inline-flex; box-sizing: border-box; align-items: center; text-decoration: none; }
+.crew-list, .status-list { margin: 0; padding: 0; list-style: none; }
+.crew-list li, .status-list li { padding-block: 0.65rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.crew-list p { margin: 0.15rem 0 0; color: var(--muted); }
+.member-row, .status-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; }
+.status-list span { color: var(--muted); }
+.form-stack fieldset { margin: 0; min-width: 0; padding: 0.6rem 0.85rem 0.85rem; border: 1px solid var(--border); border-radius: 0.75rem; }
+.form-stack legend { padding-inline: 0.25rem; font-weight: 700; }
+.form-stack fieldset > div + div { margin-block-start: 0.8rem; }
+.alias-preview { display: block; margin-block-start: 0.9rem; padding: 0.7rem; border-radius: 0.65rem; background: #ae91f21c; color: var(--accent); overflow-wrap: anywhere; }
+.panel h1 { overflow-wrap: anywhere; }
+.chat-list p { white-space: pre-wrap; color: inherit; }
+.chat-list .member-row a { font-size: 0.9rem; }

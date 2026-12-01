@@ -1,0 +1,186 @@
+ru:
+  date:
+    formats:
+      short: "%d.%m.%Y"
+  reports:
+    types:
+      SosEvent: "Событие SOS"
+      CrewMessage: "Сообщение в чате"
+      User: "Участник экипажа"
+    reasons:
+      deanon: "Деанонимизация"
+      harassment: "Навязчивость или домогательство"
+      toxicity: "Травля или токсичность"
+      hidden_recording: "Скрытая съёмка или запись"
+      intimate_data: "Публикация интимных данных"
+      other: "Другое нарушение"
+    statuses:
+      open: "Открыта"
+      under_review: "На рассмотрении"
+      resolved: "Подтверждена"
+      dismissed: "Отклонена"
+  audit_actions:
+    report:
+      start: "Жалоба взята в работу"
+      confirm: "Жалоба подтверждена"
+      dismiss: "Жалоба отклонена"
+      appeal: "Апелляция подана"
+      uphold: "Решение оставлено в силе"
+      overturn: "Апелляция удовлетворена"
+    sanction:
+      issue: "Санкция применена"
+      appeal: "Апелляция по санкции подана"
+      lift: "Санкция снята"
+      uphold: "Санкция оставлена в силе"
+  account_sanctions:
+    kinds:
+      warning: "Предупреждение"
+      ban: "Блокировка аккаунта"
+  honor_court:
+    verdicts:
+      respectful: "Уважительно"
+      cringe: "Кринж"
+      deanon_attempt: "Попытка деанонимизации"
+      harassment: "Навязчивость или домогательство"
+      consent_violation: "Нарушение согласия"
+  points:
+    entries:
+      opening: "Стартовые баллы"
+      stake: "Ставка"
+      payout: "Выплата"
+      refund: "Возврат ставки"
+    outcomes:
+      will_approach: "Подошли познакомиться"
+      will_be_rejected: "Получен отказ"
+      will_bail: "План отменён"
+      weather_smalltalk: "Разговор остался о погоде"
+    results:
+      won: "Выплата"
+      lost: "Прогноз не сбылся"
+      refunded: "Возврат"
+  sos_events:
+    statuses:
+      planned: "Планируется"
+      approached: "Подошли познакомиться"
+      rejected: "Получен отказ"
+      success: "Знакомство состоялось"
+      bailed: "План отменён"
+  time:
+    formats:
+      invite_expiry: "%d.%m.%Y %H:%M %Z"
+  crews:
+    roles:
+      member: "Участник"
+      moderator: "Модератор"
+      captain: "Капитан"
+    role_actions:
+      member: "Снять роль модератора"
+      moderator: "Назначить модератором"
+    modules:
+      betting: "Тотализатор"
+      honor_court: "Суд чести"
+      shame_map: "Карта позора"
+      penalties: "Штрафы"
+    penalty_rules:
+      hot_dog_costume: "Костюм хот-дога по желанию"
+      consent_toast: "Безалкогольный тост за согласие"
+      meme_nickname: "Мем-ник в чате на сутки"
+  avatars:
+    pelmen: "%{symbol} Пельмень"
+    goose: "%{symbol} Гусь"
+    pigeon: "%{symbol} Голубь"
+    mushroom: "%{symbol} Гриб"
+  dating_preferences:
+    options:
+      any: "Любой гендер"
+      women: "Женщины"
+      men: "Мужчины"
+      non_binary_only: "Небинарные люди"
+      prefer_not_to_say: "Предпочитаю не указывать"
+  devise:
+    failure:
+      already_authenticated: "Вы уже вошли в аккаунт."
+      inactive: "Неверный email или пароль."
+      invalid: "Неверный email или пароль."
+      not_found_in_database: "Неверный email или пароль."
+      unauthenticated: "Войдите в аккаунт, чтобы продолжить."
+    registrations:
+      signed_up: "Аккаунт создан."
+    sessions:
+      signed_in: "Вы вошли в аккаунт."
+      signed_out: "Вы вышли из аккаунта."
+      already_signed_out: "Вы уже вышли из аккаунта."
+  activerecord:
+    attributes:
+      bet:
+        outcome: "Прогноз"
+        amount: "Размер ставки"
+        user_id: "Ставка на это событие"
+      honor_vote:
+        verdict: "Голос"
+        comment: "Комментарий"
+      crew_message:
+        body: "Сообщение"
+      report:
+        reason: "Причина жалобы"
+      sos_event:
+        alias_trait: "Примета"
+        alias_location: "Ориентир"
+        alias_codename: "Кодовое слово"
+        location_coarse: "Локация"
+        memo: "Мем-контекст"
+        status: "Статус"
+      crew:
+        name: "Название"
+        motto: "Девиз"
+        max_members: "Максимум участников"
+      user:
+        nickname: "Ник"
+        avatar_key: "Стикер профиля"
+        email: "Email"
+        password: "Пароль"
+        password_confirmation: "Подтверждение пароля"
+      dating_preference:
+        gender_preference: "Настройка знакомства"
+    errors:
+      models:
+        bet:
+          attributes:
+            amount:
+              insufficient_points: "превышает доступный баланс"
+        honor_vote:
+          attributes:
+            comment:
+              unsafe_text: "содержит слова или символы вне словаря SOS"
+        crew_message:
+          attributes:
+            body:
+              unsafe_text: "содержит слова или символы вне словаря чата"
+        sos_event:
+          attributes:
+            status:
+              incompatible_betting_result: "расходится с уже зафиксированным исходом"
+            memo:
+              unsafe_text: "содержит слова или символы вне словаря SOS"
+        crew:
+          attributes:
+            max_members:
+              below_membership_count: "не может быть меньше текущего числа участников"
+        user:
+          attributes:
+            password:
+              too_many_bytes: "занимает больше 72 байт"
+        crew_membership:
+          attributes:
+            crew:
+              full: "достиг лимита участников"
+  errors:
+    format: "%{attribute} — %{message}"
+    messages:
+      blank: "обязательное поле"
+      confirmation: "значения не совпадают"
+      inclusion: "выберите значение из списка"
+      invalid: "недопустимое значение"
+      taken: "уже используется"
+      too_long: "должно быть не длиннее %{count} символов"
+      too_short: "должно быть не короче %{count} символов"

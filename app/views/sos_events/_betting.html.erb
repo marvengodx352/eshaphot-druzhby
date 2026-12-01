@@ -1,0 +1,53 @@
+<% own_bet = event.bets.find_by(user: current_user) %>
+<% can_finalize = policy(event).finalize_bets? %>
+<% if event.crew.module_enabled?("betting") || own_bet || can_finalize %>
+  <h2>Тотализатор</h2>
+  <%= render "shared/form_errors", record: bet %>
+
+  <% if event.betting_result %>
+    <p>Зафиксированный исход — <%= t("points.outcomes.#{event.betting_result}").downcase %>.</p>
+  <% end %>
+
+  <% if own_bet %>
+    <ul class="status-list">
+      <li>Ваш прогноз <span><%= t("points.outcomes.#{own_bet.outcome}") %></span></li>
+      <li>Размер ставки <span><%= own_bet.amount %> баллов</span></li>
+      <% if own_bet.settlement_kind %>
+        <li><%= t("points.results.#{own_bet.settlement_kind}") %> <span><%= own_bet.payout %> баллов</span></li>
+      <% elsif own_bet.funded_at %>
+        <li>Статус <span>Ожидает расчёта</span></li>
+      <% else %>
+        <li>Статус <span>Архивная ставка</span></li>
+      <% end %>
+    </ul>
+    <p><%= link_to "Мои баллы", point_account_path %></p>
+  <% elsif policy(bet).create? %>
+    <p>Доступно <%= current_user.point_account&.balance || PointAccount::OPENING_BALANCE %> виртуальных баллов.</p>
+    <%= form_with model: bet, url: crew_sos_event_bet_path(crew, event), class: "form-stack" do |form| %>
+      <div>
+        <%= form.label :outcome, "Ваш прогноз" %>
+        <%= form.select :outcome, Bet.outcomes.keys.map { |outcome| [t("points.outcomes.#{outcome}"), outcome] },
+          { prompt: "Выберите исход" }, required: true %>
+      </div>
+      <div>
+        <%= form.label :amount, "Баллы" %>
+        <%= form.number_field :amount, min: 1, max: Bet::MAX_STAKE, required: true %>
+        <p class="field-help">Лимит на событие — <%= Bet::MAX_STAKE %> баллов. Банк делится между угадавшими пропорционально их ставкам.</p>
+      </div>
+      <%= form.submit "Поставить баллы", class: "button" %>
+    <% end %>
+  <% elsif event.betting_result.nil? %>
+    <p>Ставки доступны другим участникам до начала события или открытия Суда чести.</p>
+  <% end %>
+
+  <% if can_finalize %>
+    <%= form_with url: finalize_crew_sos_event_bet_path(crew, event), class: "form-stack" do |form| %>
+      <div>
+        <%= form.label :outcome, "Фактический исход" %>
+        <%= form.select :outcome, event.available_betting_results.map { |outcome| [t("points.outcomes.#{outcome}"), outcome] },
+          { prompt: "Укажите исход" }, required: true %>
+      </div>
+      <%= form.submit "Зафиксировать исход", class: "button button-secondary" %>
+    <% end %>
+  <% end %>
+<% end %>

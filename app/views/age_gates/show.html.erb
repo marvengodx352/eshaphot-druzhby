@@ -1,0 +1,29 @@
+<% content_for :title, "Вход и правила" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <h1 id="page-title">Эшафот дружбы</h1>
+  <p>Закрытые экипажи друзей. Участие с 18 лет.</p>
+
+  <h2>Правила экипажей</h2>
+  <ul class="rules">
+    <li>Участие добровольное. Можно пропустить жребий, отказаться от задания или прекратить знакомство. Уважайте любой отказ.</li>
+    <li>Для третьих лиц используйте псевдонимы. Запрещено публиковать имена, контакты, соцсети, номера машин, точные адреса и интимные данные.</li>
+    <li>Запрещены скрытая съёмка и запись, преследование, давление, травля и дискриминация.</li>
+    <li>Ставки только на виртуальные баллы. Денежные ставки, покупка и вывод баллов запрещены.</li>
+    <li>Задания добровольные и безопасные. Запрещены алкоголь, наркотики, нагота, опасные задания и унижение.</li>
+    <li>SOS-события хранятся 90 дней с создания. Настройки знакомств доступны только владельцу.</li>
+  </ul>
+
+  <%= form_with url: age_gate_path, class: "form-stack" do |form| %>
+    <label class="checkbox-row">
+      <%= form.check_box :age_confirmed, { include_hidden: false, required: true }, "1" %>
+      Мне исполнилось 18 лет
+    </label>
+    <label class="checkbox-row">
+      <%= form.check_box :rules_accepted, { include_hidden: false, required: true }, "1" %>
+      Принимаю правила
+    </label>
+    <%= form.submit "Перейти к регистрации", class: "button" %>
+  <% end %>
+  <p class="secondary-action"><%= link_to "Войти в аккаунт", new_user_session_path %></p>
+</section>

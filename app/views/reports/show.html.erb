@@ -1,0 +1,79 @@
+<% content_for :title, "Жалоба" %>
+<% access = policy(@report) %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav page-actions" aria-label="Навигация">
+    <%= link_to "Мои жалобы", reports_path %>
+    <% if access.review? %><%= link_to "Очередь модерации", moderation_reports_path %><% end %>
+  </nav>
+  <h1 id="page-title">Жалоба</h1>
+  <ul class="status-list">
+    <li>Объект <span><%= t("reports.types.#{@report.reportable_type}") %></span></li>
+    <li>Причина <span><%= t("reports.reasons.#{@report.reason}") %></span></li>
+    <li>Статус <span><%= t("reports.statuses.#{@report.status}") %></span></li>
+    <% if access.review? && @report.crew %><li>Экипаж <span><%= @report.crew.name %></span></li><% end %>
+    <% if access.review? && @report.reportable_type == "User" && @report.subject&.kept? %>
+      <li>Ник участника <span><%= @report.subject.nickname %></span></li>
+    <% end %>
+    <% if @report.appealed_at %>
+      <li>Апелляция <span><%= @report.appeal_pending? ? "На рассмотрении" : (@report.appeal_overturned? ? "Удовлетворена" : "Отклонена") %></span></li>
+    <% end %>
+  </ul>
+  <% if access.review? && @report.purge_required? && !current_user.platform_admin? && !@report.resolved_at %>
+    <p>Решение по этой жалобе принимает администратор платформы.</p>
+  <% end %>
+
+  <% if access.review? && @report.reportable_type.in?(Report::CONTENT_TYPES) %>
+    <% target = @report.reportable %>
+    <% if target&.within_retention? %>
+      <h2>Материал для рассмотрения</h2>
+      <% if target.is_a?(SosEvent) %>
+        <p><%= target.alias_label %></p>
+        <p><%= target.safe_memo %></p>
+      <% else %>
+        <p><%= target.safe_body %></p>
+      <% end %>
+    <% else %>
+      <p>Материал удалён или истёк срок его хранения.</p>
+    <% end %>
+  <% end %>
+
+  <% if current_user.platform_admin? && (vote = @report.honor_vote) %>
+    <h2>Этическое вето</h2>
+    <p><%= t("honor_court.verdicts.#{vote.verdict}") %></p>
+    <% if vote.sos_event.within_retention? %><p><%= vote.sos_event.alias_label %></p><% end %>
+  <% end %>
+
+  <% if @report.status_resolved? && policy(AccountSanction.new(user: @report.subject, report: @report)).create? %>
+    <h2>Санкции по аккаунту</h2>
+    <div class="page-actions">
+      <%= button_to "Вынести предупреждение", moderation_report_account_sanctions_path(@report),
+        params: { kind: "warning" }, class: "button button-secondary" %>
+      <%= button_to "Заблокировать аккаунт", moderation_report_account_sanctions_path(@report),
+        params: { kind: "ban" }, class: "button", form: { data: { turbo_confirm: "Заблокировать доступ к аккаунту?" } } %>
+    </div>
+  <% end %>
+
+  <div class="page-actions">
+    <% if access.start_review? && @report.status_open? %>
+      <%= button_to "Взять в работу", moderation_report_path(@report), method: :patch,
+        params: { decision: "start" }, class: "button button-secondary" %>
+    <% end %>
+    <% if access.decide? && (@report.status_open? || @report.status_under_review?) %>
+      <%= button_to(@report.purge_required? ? "Подтвердить и удалить материал" : "Подтвердить жалобу", moderation_report_path(@report),
+        method: :patch, params: { decision: "confirm" }, class: "button",
+        form: (@report.purge_required? ? { data: { turbo_confirm: "Удалить материал без возможности восстановления?" } } : {})) %>
+      <%= button_to "Отклонить жалобу", moderation_report_path(@report), method: :patch,
+        params: { decision: "dismiss" }, class: "button button-secondary" %>
+    <% end %>
+    <% if access.request_appeal? %>
+      <%= button_to "Подать апелляцию", appeal_report_path(@report), class: "button" %>
+    <% end %>
+    <% if access.decide_appeal? && @report.appeal_pending? %>
+      <%= button_to "Удовлетворить апелляцию", moderation_report_path(@report), method: :patch,
+        params: { decision: "overturn" }, class: "button" %>
+      <%= button_to "Оставить решение в силе", moderation_report_path(@report), method: :patch,
+        params: { decision: "uphold" }, class: "button button-secondary" %>
+    <% end %>
+  </div>
+</section>

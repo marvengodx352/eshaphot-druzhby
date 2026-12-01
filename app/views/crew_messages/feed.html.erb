@@ -1,0 +1,25 @@
+<%= turbo_frame_tag dom_id(@crew, :chat) do %>
+  <% if @page > 1 || @has_older %>
+    <nav class="page-actions" aria-label="История чата">
+      <% if @page > 1 %><%= link_to "К новым", feed_crew_messages_path(@crew, page: @page - 1) %><% end %>
+      <% if @has_older %><%= link_to "К более ранним", feed_crew_messages_path(@crew, page: @page + 1) %><% end %>
+    </nav>
+  <% end %>
+
+  <% if @messages.any? %>
+    <ol class="crew-list chat-list" aria-label="Сообщения экипажа">
+      <% @messages.each do |message| %>
+        <li id="<%= dom_id(message) %>">
+          <div class="member-row">
+            <strong><%= message.user.kept? ? message.user.nickname : "Участник" %></strong>
+            <%= link_to "Пожаловаться", crew_new_report_path(@crew, kind: "message", target_id: message.id),
+              data: { turbo_frame: "_top" } %>
+          </div>
+          <p><%= message.safe_body %></p>
+        </li>
+      <% end %>
+    </ol>
+  <% else %>
+    <p>Здесь пока нет сообщений.</p>
+  <% end %>
+<% end %>

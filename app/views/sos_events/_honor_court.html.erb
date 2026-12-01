@@ -1,0 +1,37 @@
+<% access = policy(event) %>
+<% if event.ethics_vetoed_at %>
+  <h2>Этическое вето</h2>
+  <p>Событие перенесено в ваш личный архив. Платформа рассматривает жалобу.</p>
+<% elsif event.crew.module_enabled?("honor_court") %>
+  <h2>Суд чести</h2>
+  <% if access.open_honor_court? && event.honor_court_opened_at.nil? %>
+    <p>Голосование открывается на 24 часа. Один этический голос сразу убирает событие из общей ленты.</p>
+    <%= button_to "Открыть голосование", crew_sos_event_honor_court_path(crew, event), class: "button button-secondary" %>
+  <% elsif event.honor_court_opened_at %>
+    <p><%= event.honor_court_open? ? "Голосование открыто." : "Голосование завершено." %></p>
+    <% counts = event.honor_votes.where(verdict: %i[respectful cringe]).group(:verdict).count %>
+    <ul class="status-list">
+      <li>Уважительно <span><%= counts.fetch("respectful", 0) %></span></li>
+      <li>Кринж <span><%= counts.fetch("cringe", 0) %></span></li>
+    </ul>
+    <% if event.honor_votes.exists?(user: current_user) %>
+      <p>Ваш голос принят.</p>
+    <% elsif policy(vote).create? %>
+      <%= render "shared/form_errors", record: vote %>
+      <%= form_with model: vote, url: vote_crew_sos_event_honor_court_path(crew, event), class: "form-stack" do |form| %>
+        <div>
+          <%= form.label :verdict, "Ваш голос" %>
+          <%= form.select :verdict, HonorVote.verdicts.keys.map { |verdict| [t("honor_court.verdicts.#{verdict}"), verdict] },
+            { prompt: "Выберите вариант" }, required: true %>
+        </div>
+        <div>
+          <%= form.label :comment, "Комментарий (необязательно)" %>
+          <%= form.text_area :comment, value: SosTextFilter.allowed?(vote.comment) ? vote.comment : nil,
+            rows: 2, maxlength: 280, aria: { describedby: "honor-comment-help" } %>
+          <p id="honor-comment-help" class="field-help">Комментарий использует словарь SOS. В экипаже видны только общие итоги.</p>
+        </div>
+        <%= form.submit "Проголосовать", class: "button" %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

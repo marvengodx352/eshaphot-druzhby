@@ -1,0 +1,10 @@
+<ul class="status-list">
+  <li>Санкция <span><%= t("account_sanctions.kinds.#{sanction.kind}") %></span></li>
+  <li>Причина <span><%= t("reports.reasons.#{sanction.reason}") %></span></li>
+  <li>Дата решения <span><%= l(sanction.created_at.to_date, format: :short) %></span></li>
+  <li>Статус <span><%= sanction.revoked_at ? "Снята" : "Действует" %></span></li>
+  <% if sanction.appealed_at %>
+    <% appeal_state = sanction.appeal_pending? ? "На рассмотрении" : (sanction.appeal_overturned? ? "Удовлетворена" : "Отклонена") %>
+    <li>Апелляция <span><%= appeal_state %></span></li>
+  <% end %>
+</ul>

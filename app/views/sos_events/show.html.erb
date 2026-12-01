@@ -1,0 +1,29 @@
+<% content_for :title, "SOS" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav" aria-label="Навигация">
+    <%= link_to(@event.archived_at ? "Личный архив" : "Лента SOS", crew_sos_events_path(@crew, archive: @event.archived_at ? "1" : nil)) %>
+  </nav>
+  <h1 id="page-title"><%= @event.alias_label || "SOS" %></h1>
+  <ul class="status-list">
+    <li>Статус <span><%= t("sos_events.statuses.#{@event.status}") %></span></li>
+    <% if @event.safe_location %><li>Локация <span><%= @event.safe_location %></span></li><% end %>
+  </ul>
+  <% if @event.safe_memo.present? %><p><%= @event.safe_memo %></p><% end %>
+  <% if policy(@event).report? %>
+    <p><%= link_to "Пожаловаться", crew_new_report_path(@crew, kind: "sos", target_id: @event.id) %></p>
+  <% end %>
+
+  <% if policy(@event).archive? %>
+    <div class="page-actions">
+      <% if policy(@event).update? %>
+        <%= link_to "Редактировать", edit_crew_sos_event_path(@crew, @event), class: "button button-secondary" %>
+      <% end %>
+      <% unless @event.archived_at %>
+        <%= button_to "В личный архив", archive_crew_sos_event_path(@crew, @event), method: :patch, class: "text-button" %>
+      <% end %>
+    </div>
+  <% end %>
+  <%= render "sos_events/betting", event: @event, crew: @crew, bet: @bet || Bet.new(sos_event: @event, user: current_user) %>
+  <%= render "sos_events/honor_court", event: @event, crew: @crew, vote: @vote || HonorVote.new(sos_event: @event, user: current_user) %>
+</section>

@@ -1,0 +1,35 @@
+<% content_for :title, "Санкции по аккаунтам" %>
+
+<section class="panel" aria-labelledby="page-title">
+  <nav class="page-nav page-actions" aria-label="Навигация">
+    <%= link_to "Очередь жалоб", moderation_reports_path %>
+    <%= link_to "Журнал аудита", moderation_audit_logs_path %>
+  </nav>
+  <h1 id="page-title">Санкции по аккаунтам</h1>
+  <nav class="page-actions" aria-label="Разделы санкций">
+    <%= link_to "Все санкции", moderation_account_sanctions_path, aria: { current: @appeals ? nil : "page" } %>
+    <%= link_to "Апелляции по санкциям", moderation_account_sanctions_path(view: "appeals"), aria: { current: @appeals ? "page" : nil } %>
+  </nav>
+
+  <% if @sanctions.any? %>
+    <% @sanctions.each do |sanction| %>
+      <h2><%= sanction.user.kept? ? sanction.user.nickname : "Участник" %></h2>
+      <%= render "account_sanctions/details", sanction: sanction %>
+      <div class="page-actions">
+        <% if sanction.report %><%= link_to "Связанная жалоба", sanction.report %><% end %>
+        <% if !sanction.revoked_at && policy(sanction).review? %>
+          <%= button_to "Снять санкцию", moderation_account_sanction_path(sanction), method: :patch,
+            params: { decision: "lift" }, class: "button button-secondary" %>
+          <% if sanction.appeal_pending? %>
+            <%= button_to "Оставить в силе", moderation_account_sanction_path(sanction), method: :patch,
+              params: { decision: "uphold" }, class: "button" %>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <p>Пока пусто.</p>
+  <% end %>
+  <%= render "moderation/pagination", page: @page, has_next: @has_next,
+    path_for: ->(page) { moderation_account_sanctions_path(view: @appeals ? "appeals" : nil, page: page) } %>
+</section>
